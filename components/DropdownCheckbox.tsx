@@ -8,31 +8,23 @@ import {
 } from '@/components/ui/menubar'
 
 const DropdownCheckbox = ({
-  visibleColumns,
-  setVisibleColumns,
+  columns,
+  onToggle,
 }: {
-  visibleColumns: { header: string; active: boolean }[]
-  setVisibleColumns: React.Dispatch<
-    React.SetStateAction<{ header: string; active: boolean }[]>
-  >
+  columns: { header: string; active: boolean }[]
+  onToggle: (index: number, active: boolean) => void
 }) => {
-  const handleCheckboxChange = (index: number) => {
-    const updatedColumns = [...visibleColumns]
-    updatedColumns[index].active = !updatedColumns[index].active
-    setVisibleColumns(updatedColumns)
-  }
-
   return (
     <Fragment>
       <Menubar>
         <MenubarMenu>
           <MenubarTrigger className='hover:bg-accent'>Filter</MenubarTrigger>
           <MenubarContent>
-            {visibleColumns?.map((item, i: number) => (
+            {columns.map((item, i) => (
               <MenubarCheckboxItem
                 key={i}
                 id={`checkbox-item-${i}`}
-                onCheckedChange={() => handleCheckboxChange(i)}
+                onCheckedChange={active => onToggle(i, active)}
                 checked={item.active}
               >
                 {item.header}

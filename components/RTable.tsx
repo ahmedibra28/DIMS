@@ -1,13 +1,23 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
+  columnFilteringFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFn_includesString,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  sortFn_datetime,
+  sortFn_text,
+  tableFeatures,
+  useTable,
+  type ColumnDef,
 } from '@tanstack/react-table'
 import Search from './Search'
 import {
@@ -42,6 +52,30 @@ import {
 import useDataStore from '@/zustand/dataStore'
 import { DownloadIcon } from 'lucide-react'
 
+const features = tableFeatures({
+  columnFilteringFeature,
+  globalFilteringFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  filterFns: { includesString: filterFn_includesString },
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    basic: sortFn_basic,
+    datetime: sortFn_datetime,
+    text: sortFn_text,
+  },
+})
+
+type TableColumn = ColumnDef<typeof features, any> & {
+  header: string
+  active: boolean
+}
+
+const emptyRows: [] = []
+
 interface RTableProps {
   data: {
     data: any
@@ -51,7 +85,7 @@ interface RTableProps {
     startIndex?: number
     endIndex?: number
   }
-  columns: any[]
+  columns: TableColumn[]
   setPage?: (page: number) => void
   setLimit?: (limit: number) => void
   limit?: number
@@ -82,10 +116,20 @@ const RTable: React.FC<RTableProps> = ({
   py = 'py-0',
   exportToExcel,
 }) => {
-  const [sorting, setSorting] = useState<any[]>([])
-
-  const [visibleColumns, setVisibleColumns] =
-    useState<{ header: string; active: boolean }[]>(columns)
+  const [columnVisibility, setColumnVisibility] = useState<
+    Record<number, boolean>
+  >({})
+  const columnOptions = columns.map(({ header, active }, index) => ({
+    header,
+    active: columnVisibility[index] ?? active,
+  }))
+  const visibleColumns = useMemo(
+    () =>
+      columns.filter(
+        (column, index) => columnVisibility[index] ?? column.active
+      ),
+    [columns, columnVisibility]
+  )
 
   useEffect(() => {
     if (!setPage || !data?.total || !data?.startIndex || !data?.endIndex) return
@@ -98,30 +142,16 @@ const RTable: React.FC<RTableProps> = ({
     // eslint-disable-next-line
   }, [limit, data])
 
-  const table = useReactTable({
-    data: data?.data,
-    columns: visibleColumns?.filter(item => item.active),
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
+  const table = useTable({
+    features,
+    data: data?.data ?? emptyRows,
+    columns: visibleColumns,
     state: {
-      sorting: sorting,
-      ...(searchType !== 'date' && { globalFilter: q }),
+      pagination: { pageIndex: 0, pageSize: limit || 50 },
+      globalFilter: searchType === 'date' ? undefined : q,
     },
-    onSortingChange: setSorting,
-    onGlobalFilterChange: setQ,
   })
-
-  useEffect(() => {
-    if (limit) {
-      table?.setPageSize(Number(limit))
-    } else {
-      table?.setPageSize(50)
-    }
-
-    // eslint-disable-next-line
-  }, [limit])
+  const { rows } = table.getRowModel()
 
   const { setDialogOpen } = useDataStore(state => state)
 
@@ -149,8 +179,13 @@ const RTable: React.FC<RTableProps> = ({
             </Button>
           )}
           <DropdownCheckbox
-            visibleColumns={visibleColumns}
-            setVisibleColumns={setVisibleColumns}
+            columns={columnOptions}
+            onToggle={(index, active) =>
+              setColumnVisibility(previous => ({
+                ...previous,
+                [index]: active,
+              }))
+            }
           />
         </div>
       </div>
@@ -188,10 +223,10 @@ const RTable: React.FC<RTableProps> = ({
         </TableHeader>
 
         <TableBody>
-          {table?.getRowModel()?.rows.length > 0 ? (
-            table?.getRowModel()?.rows?.map(row => (
+          {rows.length > 0 ? (
+            rows.map(row => (
               <TableRow key={row.id}>
-                {row.getVisibleCells().map(cell => (
+                {row.getAllCells().map(cell => (
                   <TableCell className={`px-2 ${py}`} key={cell.id}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </TableCell>
@@ -201,7 +236,7 @@ const RTable: React.FC<RTableProps> = ({
           ) : (
             <tr>
               <td
-                colSpan={visibleColumns?.filter(item => item.active)?.length}
+                colSpan={visibleColumns.length}
                 className='h-24 text-center text-red-400'
               >
                 No Data Found
@@ -248,7 +283,7 @@ const RTable: React.FC<RTableProps> = ({
         {setPage && data?.page && data?.pages ? (
           <div className='flex gap-x-1'>
             <Button
-              className='rounded-br-none rounded-tr-none'
+              className='rounded-tr-none rounded-br-none'
               variant='outline'
               onClick={() => setPage(1)}
             >
@@ -278,7 +313,7 @@ const RTable: React.FC<RTableProps> = ({
               <FaChevronRight />
             </Button>
             <Button
-              className='rounded-bl-none rounded-tl-none'
+              className='rounded-tl-none rounded-bl-none'
               variant='outline'
               onClick={() => setPage(Number(data?.pages))}
             >

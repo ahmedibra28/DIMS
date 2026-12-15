@@ -58,7 +58,7 @@ const Navigation = () => {
 
               {item?.children && (
                 <DropdownMenu key={item.name}>
-                  <DropdownMenuTrigger className='outline-none'>
+                  <DropdownMenuTrigger className='outline-hidden'>
                     {capitalizeFirstLetter(item.name)}
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className='hidden lg:block'>
@@ -76,7 +76,7 @@ const Navigation = () => {
           ))}
 
           <DropdownMenu>
-            <DropdownMenuTrigger className='outline-none'>
+            <DropdownMenuTrigger className='outline-hidden'>
               <Avatar>
                 <AvatarImage
                   src={
@@ -132,7 +132,7 @@ const Navigation = () => {
 
                     {item?.children && (
                       <MenubarSub key={item.name}>
-                        <MenubarSubTrigger className='flex flex-row items-center px-2 py-1.5 text-sm outline-none'>
+                        <MenubarSubTrigger className='flex flex-row items-center px-2 py-1.5 text-sm outline-hidden'>
                           {capitalizeFirstLetter(item.name)}
                         </MenubarSubTrigger>
                         <MenubarPortal>

@@ -7,5 +7,6 @@
   "semi": false,
   "proseWrap": "always",
   "printWidth": 80,
+  "tailwindStylesheet": "./app/globals.css",
   "plugins": ["prettier-plugin-tailwindcss"]
 }

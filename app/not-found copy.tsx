@@ -16,7 +16,7 @@ export default function NotFound() {
                   need to go.
                 </p>
                 <Link href='/'>
-                  <button className='sm:w-full lg:w-auto my-2 border rounded md py-4 px-8 text-center bg-my-primary text-white hover:bg-my-primary focus:outline-none focus:ring-2 focus:ring-my-primary focus:ring-opacity-50'>
+                  <button className='sm:w-full lg:w-auto my-2 border rounded md py-4 px-8 text-center bg-my-primary text-white hover:bg-my-primary focus:outline-hidden focus:ring-2 focus:ring-my-primary focus:ring-opacity-50'>
                     Take me there!
                   </button>
                 </Link>

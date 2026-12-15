@@ -130,7 +130,7 @@ const Profile = () => {
 
       {getApi?.isPending && <Spinner />}
 
-      <div className='mx-auto max-w-4xl bg-opacity-60'>
+      <div className='mx-auto max-w-4xl'>
         <div className='text-center text-3xl uppercase'> {userInfo.name}</div>
         <div className='mb-10 text-center'>
           <div className='mx-auto w-32 rounded-full bg-primary text-white'>
