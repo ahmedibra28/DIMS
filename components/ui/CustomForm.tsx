@@ -101,7 +101,9 @@ export interface FormProps {
   data?: {
     label: string
     value: string
+    type?: string
   }[]
+  onCommandSelect?: (type?: string) => void
   key?: string
   url?: string
   items?: ListItem[]
@@ -135,9 +137,10 @@ export default function CustomFormField({
     if (props?.data?.length === 0 && props?.fieldType !== 'multipleCheckbox') {
       getData?.refetch()?.then(res => {
         setData(
-          res?.data?.data?.map((item: { name?: string; id?: string }) => ({
+          res?.data?.data?.map((item: { name: string; id: string; type?: string }) => ({
             label: item?.name,
             value: item?.id,
+            type: item.type,
           }))
         )
       })
@@ -254,6 +257,7 @@ export default function CustomFormField({
                             key={item.value}
                             onSelect={() => {
                               form.setValue(name, item.value)
+                              props.onCommandSelect?.(item.type)
                               setOpen(false)
                             }}
                           >

@@ -1,16 +1,11 @@
 import Meta from '@/components/Meta'
 import './globals.css'
-import { Roboto } from 'next/font/google'
+import '@fontsource-variable/roboto'
 import Navigation from '@/components/Navigation'
 import Providers from '@/lib/provider'
 import Footer from '@/components/Footer'
 import Link from 'next/link'
 import Image from 'next/image'
-
-const roboto = Roboto({
-  subsets: ['latin'],
-  weight: ['100', '300', '500', '700', '900'],
-})
 
 export const metadata = {
   ...Meta({}),
@@ -24,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <body
-        className={`${roboto.className} bg-gray-100`}
+        className='bg-gray-100'
         suppressHydrationWarning={true}
       >
         <Providers>

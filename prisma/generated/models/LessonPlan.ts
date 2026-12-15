@@ -207,7 +207,7 @@ export type LessonPlanGroupByOutputType = {
   _max: LessonPlanMaxAggregateOutputType | null
 }
 
-type GetLessonPlanGroupByPayload<T extends LessonPlanGroupByArgs> = Prisma.PrismaPromise<
+export type GetLessonPlanGroupByPayload<T extends LessonPlanGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<LessonPlanGroupByOutputType, T['by']> &
       {
@@ -1529,6 +1529,11 @@ export type LessonPlanFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` LessonPlans.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of LessonPlans.
+   */
   distinct?: Prisma.LessonPlanScalarFieldEnum | Prisma.LessonPlanScalarFieldEnum[]
 }
 

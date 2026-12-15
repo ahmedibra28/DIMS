@@ -8,7 +8,7 @@ datasource db {
 }
 
 model User {
-  id                  String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id                  String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   email               String   @unique
   name                String
   image               String?
@@ -55,7 +55,7 @@ model User {
 }
 
 model Role {
-  id          String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id          String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name        String   @unique
   type        String   @unique
   description String?
@@ -71,7 +71,7 @@ model Role {
 }
 
 model Permission {
-  id          String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id          String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name        String
   method      Method
   route       String
@@ -86,7 +86,7 @@ model Permission {
 }
 
 model ClientPermission {
-  id          String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id          String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name        String   @unique
   sort        Int
   menu        String
@@ -101,7 +101,7 @@ model ClientPermission {
 }
 
 model School {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name      String
   status    Status   @default(ACTIVE)
   createdAt DateTime @default(now())
@@ -115,7 +115,7 @@ model School {
 }
 
 model Sponsor {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name      String
   status    Status   @default(ACTIVE)
   createdAt DateTime @default(now())
@@ -130,7 +130,7 @@ model Sponsor {
 }
 
 model Location {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name      String
   status    Status   @default(ACTIVE)
   createdAt DateTime @default(now())
@@ -145,7 +145,7 @@ model Location {
 }
 
 model Course {
-  id           String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id           String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   name         String
   price        Int      @default(0)
   duration     Int
@@ -168,7 +168,7 @@ model Course {
 }
 
 model Subject {
-  id              String    @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id              String    @id @default(dbgenerated("(gen_random_uuid())::text"))
   name            String
   semester        Int
   theoryMarks     Int
@@ -194,7 +194,7 @@ model Subject {
 }
 
 model Student {
-  id                String        @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id                String        @id @default(dbgenerated("(gen_random_uuid())::text"))
   rollNo            String
   name              String
   placeOfBirth      String
@@ -231,7 +231,7 @@ model Student {
 }
 
 model Instructor {
-  id              String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id              String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   rollNo          String
   name            String
   placeOfBirth    String
@@ -264,7 +264,7 @@ model Instructor {
 }
 
 model Notice {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   title     String
   note      String
   status    Status   @default(ACTIVE)
@@ -279,7 +279,7 @@ model Notice {
 }
 
 model AssignCourse {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   semester  Int
   shift     Shift
   discount  Int      @default(0)
@@ -304,7 +304,7 @@ model AssignCourse {
 }
 
 model AssignSubject {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   semester  Int
   shift     Shift
   status    Status   @default(ACTIVE)
@@ -323,7 +323,7 @@ model AssignSubject {
 }
 
 model LessonPlan {
-  id            String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id            String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   title         String
   note          String?
   file          String
@@ -343,7 +343,7 @@ model LessonPlan {
 }
 
 model Resource {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   title     String
   note      String?
   file      String
@@ -360,7 +360,7 @@ model Resource {
 }
 
 model Examination {
-  id             String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id             String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   examination    String
   semester       Int
   theoryMarks    Int
@@ -382,7 +382,7 @@ model Examination {
 }
 
 model Suggestion {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   title     String
   body      String
   status    Status   @default(ACTIVE)
@@ -396,7 +396,7 @@ model Suggestion {
 }
 
 model Attendance {
-  id        String   @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id        String   @id @default(dbgenerated("(gen_random_uuid())::text"))
   isPresent Boolean  @default(false)
   status    Status   @default(ACTIVE)
   createdAt DateTime @default(now())
@@ -414,7 +414,7 @@ model Attendance {
 }
 
 model Transaction {
-  id            String          @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id            String          @id @default(dbgenerated("(gen_random_uuid())::text"))
   type          TransactionType
   semester      Int?
   shift         Shift?
@@ -444,7 +444,7 @@ model Transaction {
 }
 
 model TemporaryTransaction {
-  id            String         @id @default(dbgenerated("nanoid()")) @db.VarChar(24)
+  id            String         @id @default(dbgenerated("(gen_random_uuid())::text"))
   semester      Int?
   shift         Shift?
   amount        Int            @default(0)

@@ -231,7 +231,7 @@ export type TemporaryTransactionGroupByOutputType = {
   _max: TemporaryTransactionMaxAggregateOutputType | null
 }
 
-type GetTemporaryTransactionGroupByPayload<T extends TemporaryTransactionGroupByArgs> = Prisma.PrismaPromise<
+export type GetTemporaryTransactionGroupByPayload<T extends TemporaryTransactionGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<TemporaryTransactionGroupByOutputType, T['by']> &
       {
@@ -1144,6 +1144,11 @@ export type TemporaryTransactionFindManyArgs<ExtArgs extends runtime.Types.Exten
    * Skip the first `n` TemporaryTransactions.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of TemporaryTransactions.
+   */
   distinct?: Prisma.TemporaryTransactionScalarFieldEnum | Prisma.TemporaryTransactionScalarFieldEnum[]
 }
 

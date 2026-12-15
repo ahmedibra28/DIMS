@@ -39,8 +39,6 @@ next-env.d.ts
 *.http
 /app/api.db
 
-migrations
-
 # uploads
 /public/uploads/*.png
 /public/uploads/*.jpg
@@ -50,5 +48,4 @@ migrations
 /public/uploads/*.docx
 /public/uploads/*.doc
 
-/prisma/migrations
 /db_backups/*.zip

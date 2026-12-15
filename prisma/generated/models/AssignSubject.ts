@@ -220,7 +220,7 @@ export type AssignSubjectGroupByOutputType = {
   _max: AssignSubjectMaxAggregateOutputType | null
 }
 
-type GetAssignSubjectGroupByPayload<T extends AssignSubjectGroupByArgs> = Prisma.PrismaPromise<
+export type GetAssignSubjectGroupByPayload<T extends AssignSubjectGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<AssignSubjectGroupByOutputType, T['by']> &
       {
@@ -1731,6 +1731,11 @@ export type AssignSubjectFindManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Skip the first `n` AssignSubjects.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of AssignSubjects.
+   */
   distinct?: Prisma.AssignSubjectScalarFieldEnum | Prisma.AssignSubjectScalarFieldEnum[]
 }
 

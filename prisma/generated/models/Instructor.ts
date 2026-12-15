@@ -315,7 +315,7 @@ export type InstructorGroupByOutputType = {
   _max: InstructorMaxAggregateOutputType | null
 }
 
-type GetInstructorGroupByPayload<T extends InstructorGroupByArgs> = Prisma.PrismaPromise<
+export type GetInstructorGroupByPayload<T extends InstructorGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<InstructorGroupByOutputType, T['by']> &
       {
@@ -2117,6 +2117,11 @@ export type InstructorFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` Instructors.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Instructors.
+   */
   distinct?: Prisma.InstructorScalarFieldEnum | Prisma.InstructorScalarFieldEnum[]
 }
 

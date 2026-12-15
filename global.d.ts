@@ -39,7 +39,7 @@ declare global {
       MONGO_URI: string
       JWT_SECRET: string
       SMTP_SERVER: string
-      SMTP_PORT: number
+      SMTP_PORT: string
       SMTP_USER: string
       SMTP_KEY: string
     }

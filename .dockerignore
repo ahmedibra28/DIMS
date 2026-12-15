@@ -1,0 +1,10 @@
+.git
+.env*
+node_modules
+.next
+out
+coverage
+db_backups
+prisma/generated
+**/.DS_Store
+**/*.tsbuildinfo

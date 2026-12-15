@@ -6,11 +6,10 @@ import {
   // useInfiniteQuery,
 } from '@tanstack/react-query'
 
-export let baseUrl = 'http://localhost:3000/api'
-
-if (process.env.NODE_ENV === 'production') {
-  baseUrl = process.env.NEXT_PUBLIC_API_URL as string
-}
+export const baseUrl =
+  process.env.NODE_ENV === 'production'
+    ? process.env.NEXT_PUBLIC_API_URL || '/api'
+    : '/api'
 
 export const userInfo = () => {
   return {

@@ -8,7 +8,7 @@ export const sendEmail = (options: {
 }) => {
   const smtpTransparent = nodemailer.createTransport({
     host: process.env.SMTP_SERVER,
-    port: process.env.SMTP_PORT,
+    port: process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : undefined,
     secure: true,
     auth: {
       user: process.env.SMTP_USER,

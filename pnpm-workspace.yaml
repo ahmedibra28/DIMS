@@ -1,0 +1,9 @@
+onlyBuiltDependencies:
+  - '@prisma/engines'
+  - esbuild
+  - prisma
+  - sharp
+
+overrides:
+  # Prisma 7 pins an older Effect release.
+  '@prisma/config>effect': '^3.22.6'

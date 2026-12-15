@@ -19,7 +19,6 @@ import CustomFormField from '@/components/ui/CustomForm'
 import { TopLoadingBar } from '@/components/TopLoadingBar'
 import { columns } from './columns'
 import useDataStore from '@/zustand/dataStore'
-import { roles } from '@/config/data'
 
 const FormSchema = z
   .object({
@@ -59,6 +58,7 @@ const Page = () => {
   const [id, setId] = useState<string | null>(null)
   const [edit, setEdit] = useState(false)
   const [q, setQ] = useState('')
+  const [roleType, setRoleType] = useState<string>()
 
   const path = useAuthorization()
   const router = useRouter()
@@ -139,7 +139,7 @@ const Page = () => {
 
   const editHandler = (
     item: IUser & {
-      role: { id: string }
+      role: { id: string; type: string }
       student: { id: string }
       instructor: { id: string }
     }
@@ -151,6 +151,7 @@ const Page = () => {
     form.setValue('name', item?.name)
     form.setValue('email', item?.email)
     form.setValue('roleId', item?.role?.id!)
+    setRoleType(item.role.type)
     form.setValue('studentId', item?.student?.id!)
     form.setValue('instructorId', item?.instructor?.id!)
   }
@@ -165,12 +166,10 @@ const Page = () => {
       form.reset()
       setEdit(false)
       setId(null)
+      setRoleType(undefined)
     }
     // eslint-disable-next-line
   }, [dialogOpen])
-
-  const studentRole = roles.find(role => role.type === 'STUDENT')?.id
-  const instructorRole = roles.find(role => role.type === 'INSTRUCTOR')?.id
 
   const formFields = (
     <Form {...form}>
@@ -197,9 +196,10 @@ const Page = () => {
         data={[]}
         key='roles'
         url='roles?page=1&limit=10'
+        onCommandSelect={setRoleType}
       />
 
-      {form.watch('roleId') === studentRole && (
+      {roleType === 'STUDENT' && (
         <CustomFormField
           form={form}
           name='studentId'
@@ -212,7 +212,7 @@ const Page = () => {
         />
       )}
 
-      {form.watch('roleId') === instructorRole && (
+      {roleType === 'INSTRUCTOR' && (
         <CustomFormField
           form={form}
           name='instructorId'
@@ -256,8 +256,8 @@ const Page = () => {
   )
 
   const onSubmit = (values: z.infer<typeof FormSchema>) => {
-    if (values.roleId === studentRole && !values.studentId) return null
-    if (values.roleId === instructorRole && !values.instructorId) return null
+    if (roleType === 'STUDENT' && !values.studentId) return null
+    if (roleType === 'INSTRUCTOR' && !values.instructorId) return null
 
     edit
       ? updateApi?.mutateAsync({

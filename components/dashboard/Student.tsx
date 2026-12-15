@@ -171,7 +171,7 @@ export default function Student() {
     postApi?.mutateAsync({ transactionId: item.id })
   }
 
-  const ClearanceCard = ({ data }: { data?: SubjectProp }) => {
+  const renderClearanceCard = (data: SubjectProp) => {
     return (
       <Card>
         <CardHeader>
@@ -538,7 +538,7 @@ export default function Student() {
       <div className='grid grid-cols-1 gap-4 lg:grid-cols-2'>
         {item && (
           <PrintDialog
-            data={<ClearanceCard data={item} />}
+            data={renderClearanceCard(item)}
             label='Clearance Card'
           />
         )}

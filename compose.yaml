@@ -1,0 +1,57 @@
+x-database-client: &database-client
+  DATABASE_URL: ${DIMS_DATABASE_URL:-}
+  DB_HOST: db
+  DB_PORT: '5432'
+
+services:
+  db:
+    image: postgres:18-trixie
+    environment:
+      POSTGRES_USER: ${DB_USER:?Set DB_USER in .env}
+      POSTGRES_PASSWORD: ${DB_PASS:?Set DB_PASS in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  migrate:
+    build:
+      context: .
+      target: migration
+    env_file: ${DIMS_ENV_FILE:-.env}
+    environment: *database-client
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_API_URL: ${DIMS_PUBLIC_API_URL:-/api}
+    env_file: ${DIMS_ENV_FILE:-.env}
+    environment:
+      <<: *database-client
+      BACKUP_PATH: /app/db_backups
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - '${DIMS_PORT:-3000}:3000'
+    volumes:
+      - backups:/app/db_backups
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  backups:

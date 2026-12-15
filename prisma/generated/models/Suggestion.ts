@@ -172,7 +172,7 @@ export type SuggestionGroupByOutputType = {
   _max: SuggestionMaxAggregateOutputType | null
 }
 
-type GetSuggestionGroupByPayload<T extends SuggestionGroupByArgs> = Prisma.PrismaPromise<
+export type GetSuggestionGroupByPayload<T extends SuggestionGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<SuggestionGroupByOutputType, T['by']> &
       {
@@ -1192,6 +1192,11 @@ export type SuggestionFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Skip the first `n` Suggestions.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Suggestions.
+   */
   distinct?: Prisma.SuggestionScalarFieldEnum | Prisma.SuggestionScalarFieldEnum[]
 }
 

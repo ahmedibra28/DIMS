@@ -46,12 +46,11 @@ interface ISelect {
   present: boolean
 }
 
-let selectedStudents: ISelect[] = []
-
 const Page = () => {
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(50)
   const [q, setQ] = useState('')
+  const [selectedStudents, setSelectedStudents] = useState<ISelect[]>([])
 
   const path = useAuthorization()
   const router = useRouter()
@@ -122,9 +121,10 @@ const Page = () => {
       present: item?.present,
     }
 
-    const unique = selectedStudents?.filter(i => i.studentId !== data.studentId)
-
-    selectedStudents = [...unique, data]
+    setSelectedStudents(previous => [
+      ...previous.filter(student => student.studentId !== data.studentId),
+      data,
+    ])
   }
 
   const onSubmit = () => {

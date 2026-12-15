@@ -73,7 +73,7 @@ const Page = () => {
     setStudentId(q)
   }
 
-  const ClearanceCard = ({ data }: { data?: SubjectProp }) => {
+  const renderClearanceCard = (data: SubjectProp) => {
     return (
       <Card>
         <CardHeader>
@@ -203,7 +203,7 @@ const Page = () => {
 
       {printItem && (
         <PrintDialog
-          data={<ClearanceCard data={printItem} />}
+          data={renderClearanceCard(printItem)}
           label='Clearance Card'
         />
       )}

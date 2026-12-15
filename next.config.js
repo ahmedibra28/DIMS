@@ -1,7 +1,6 @@
-const path = require('path')
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: process.env.DIMS_STANDALONE_BUILD === '1' ? 'standalone' : undefined,
   reactStrictMode: false,
   images: {
     remotePatterns: [
