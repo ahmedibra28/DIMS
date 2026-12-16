@@ -80,11 +80,14 @@ const Page = () => {
   }
 
   return (
-    <FormContainer title='Sign In'>
+    <FormContainer title='Sign In' size='wide'>
       {postApi?.isError && <Message value={postApi?.error} />}
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-2'>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className='space-y-5 [&_input]:h-12 [&_input]:text-base'
+        >
           <CustomFormField
             form={form}
             name='email'
@@ -102,21 +105,17 @@ const Page = () => {
           <FormButton
             loading={postApi?.isPending}
             label='Sign In'
-            className='w-full'
+            className='h-12 w-full text-base'
           />
         </form>
       </Form>
 
-      <div className='row pt-3'>
-        <div className='col'>
-          <Link
-            href='/auth/forgot-password'
-            className='text-decoration-none ps-1'
-          >
-            Forgot Password?
-          </Link>
-        </div>
-      </div>
+      <Link
+        href='/auth/forgot-password'
+        className='mt-5 inline-block text-sm text-primary underline-offset-4 hover:underline'
+      >
+        Forgot Password?
+      </Link>
     </FormContainer>
   )
 }
