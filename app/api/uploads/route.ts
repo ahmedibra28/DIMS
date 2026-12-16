@@ -4,32 +4,27 @@ import { NextResponse } from 'next/server'
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import sharp from 'sharp'
 
-const uploadObject = async (fileName: string, data: any, bucket: string) => {
+const uploadObject = async (fileName: string, data: Buffer) => {
   const s3Client = new S3Client({
     endpoint: getEnvVariable('R2_ENDPOINT'),
     forcePathStyle: true,
-    region: 'us-east-1',
+    region: 'auto',
     credentials: {
       accessKeyId: getEnvVariable('R2_ACCESS_KEY_ID'),
       secretAccessKey: getEnvVariable('R2_SECRET_ACCESS_KEY'),
-    } as {
-      accessKeyId: string
-      secretAccessKey: string
     },
   })
 
   const params = {
-    Bucket: 'sahalbook',
+    Bucket: 'samtec',
     Key: fileName,
     Body: data,
-    ACL: 'public-read',
     Metadata: {
       'x-amz-meta-my-key': 'your-value',
     },
   }
 
   try {
-    // @ts-ignore
     const data = await s3Client.send(new PutObjectCommand(params))
 
     return data
@@ -81,19 +76,14 @@ export async function POST(req: Request) {
         }
       }
 
-      //   await writeFile(filePath, buffer)
-      await uploadObject(fileName, buffer, 'images')
+      await uploadObject(fileName, buffer)
       return fileName
     })
     const fileUrls = await Promise.all(promises)
     return NextResponse.json({
       message: 'File uploaded successfully',
       data: fileUrls?.map(url => ({
-        url: `https://pub-66c18af2921b49098c16b34249511c1f.r2.dev/${url.replace(/\s/g, '%20')}`,
-        // url: `https://farshaxan.blr1.cdn.digitaloceanspaces.com/eballan/${url.replace(
-        //   /\s/g,
-        //   '%20'
-        // )}`,
+        url: `https://pub-66c18af2921b49098c16b34249511c1f.r2.dev/${encodeURIComponent(url)}`,
       })),
     })
   } catch ({ status = 500, message }: any) {
