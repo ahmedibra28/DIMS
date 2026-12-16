@@ -225,29 +225,33 @@ const Profile = () => {
                 )}
               </div>
 
-              <div className='flex w-full flex-row flex-wrap justify-start gap-2'>
-                <div className='w-full'>
-                  <hr className='my-5' />
-                </div>
-                <div className='w-full md:w-[48%] lg:w-[32%]'>
+              <section
+                className='mt-4 w-full border-t border-border pt-5'
+                aria-labelledby='change-password'
+              >
+                <h2 id='change-password' className='text-lg font-semibold'>
+                  Change Password
+                </h2>
+                <p className='mt-1 text-sm text-muted-foreground'>
+                  Leave both fields blank to keep your current password.
+                </p>
+                <div className='mt-4 grid max-w-3xl gap-x-5 sm:grid-cols-2 [&_input]:h-12 [&_input]:text-base'>
                   <CustomFormField
                     form={form}
                     name='password'
-                    label='Password'
-                    placeholder="Leave blank if you don't want to change"
+                    label='New Password'
                     type='password'
+                    autoComplete='new-password'
                   />
-                </div>
-                <div className='w-full md:w-[48%] lg:w-[32%]'>
                   <CustomFormField
                     form={form}
                     name='confirmPassword'
                     label='Confirm Password'
-                    placeholder='Confirm Password'
                     type='password'
+                    autoComplete='new-password'
                   />
                 </div>
-              </div>
+              </section>
             </div>
 
             <div className='w-full pt-3 md:w-[48%] lg:w-[32%]'>

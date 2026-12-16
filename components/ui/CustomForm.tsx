@@ -94,6 +94,7 @@ export interface FormProps {
   label: string
   placeholder?: string
   type?: React.HTMLInputTypeAttribute
+  autoComplete?: React.InputHTMLAttributes<HTMLInputElement>['autoComplete']
   cols?: number
   rows?: number
   step?: string

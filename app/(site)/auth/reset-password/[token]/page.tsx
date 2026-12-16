@@ -1,11 +1,10 @@
 'use client'
-import React, { useEffect, use } from 'react';
+import React, { useEffect, use } from 'react'
+import Link from 'next/link'
 import { useForm } from 'react-hook-form'
-import Head from 'next/head'
 import useUserInfoStore from '@/zustand/userStore'
 import useApi from '@/hooks/useApi'
 import FormContainer from '@/components/FormContainer'
-import Message from '@/components/Message'
 import { useRouter } from 'next/navigation'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -20,7 +19,7 @@ const Reset = (
     }>
   }
 ) => {
-  const params = use(props.params);
+  const params = use(props.params)
   const router = useRouter()
   const { token } = params
   const { userInfo } = useUserInfoStore(state => state)
@@ -30,6 +29,7 @@ const Reset = (
     method: 'POST',
     url: `auth/reset-password`,
   })?.post
+  const requestError: unknown = postApi?.error
 
   const FormSchema = z
     .object({
@@ -37,7 +37,7 @@ const Reset = (
       confirmPassword: z.string().min(6),
     })
     .refine(data => data.password === data.confirmPassword, {
-      message: 'Password do not match',
+      message: 'Passwords do not match',
       path: ['confirmPassword'],
     })
 
@@ -51,7 +51,7 @@ const Reset = (
 
   function onSubmit(values: z.infer<typeof FormSchema>) {
     const password = values.password
-    postApi?.mutateAsync({ password, resetToken: token })
+    postApi?.mutate({ password, resetToken: token })
   }
 
   useEffect(() => {
@@ -66,46 +66,64 @@ const Reset = (
     userInfo.id && router.push('/')
   }, [router, userInfo.id])
 
-  const submitHandler = (data: { password?: string; token?: string }) => {
-    const password = data.password
-    postApi?.mutateAsync({ password, resetToken: token })
-  }
-
   return (
-    <FormContainer title='Reset Password'>
-      <Head>
-        <title>Reset</title>
-        <meta property='og:title' content='Reset' key='title' />
-      </Head>
-      {postApi?.isSuccess && <Message value={postApi?.data?.message} />}
-
-      {postApi?.isError && <Message value={postApi?.error} />}
+    <FormContainer title='Reset Password' size='wide'>
+      <p className='mb-6 text-sm text-muted-foreground'>
+        Choose a new password with at least 6 characters.
+      </p>
+      {postApi?.isError && (
+        <div
+          role='alert'
+          className='mb-5 space-y-2 rounded-md bg-red-50 p-3 text-sm text-red-900'
+        >
+          <p>
+            {typeof requestError === 'string'
+              ? requestError
+              : 'Could not reset your password. Please try again.'}
+          </p>
+          <Link
+            href='/auth/forgot-password'
+            className='inline-block font-medium underline'
+          >
+            Request a new reset link
+          </Link>
+        </div>
+      )}
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-2'>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className='space-y-5 [&_input]:h-12 [&_input]:text-base'
+        >
           <CustomFormField
             form={form}
             name='password'
-            label='Password'
-            placeholder='Enter password'
+            label='New Password'
             type='password'
+            autoComplete='new-password'
           />
 
           <CustomFormField
             form={form}
             name='confirmPassword'
             label='Confirm Password'
-            placeholder='Enter confirm password'
             type='password'
+            autoComplete='new-password'
           />
 
           <FormButton
             loading={postApi?.isPending}
             label='Reset Password'
-            className='w-full'
+            className='h-12 w-full text-base'
           />
         </form>
       </Form>
+      <Link
+        href='/auth/login'
+        className='mt-5 inline-block text-sm text-primary underline-offset-4 hover:underline'
+      >
+        Back to Sign In
+      </Link>
     </FormContainer>
   )
 }
