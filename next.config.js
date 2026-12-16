@@ -18,12 +18,12 @@ const nextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'media.sahalbook.com',
+        hostname: 'pub-66c18af2921b49098c16b34249511c1f.r2.dev',
       },
       {
         protocol: 'https',
         hostname: 'sahalbook.sgp1.cdn.digitaloceanspaces.com',
-      }
+      },
     ],
   },
 }

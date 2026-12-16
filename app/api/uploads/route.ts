@@ -89,7 +89,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       message: 'File uploaded successfully',
       data: fileUrls?.map(url => ({
-        url: `https://media.sahalbook.com/${url.replace(/\s/g, '%20')}`,
+        url: `https://pub-66c18af2921b49098c16b34249511c1f.r2.dev/${url.replace(/\s/g, '%20')}`,
         // url: `https://farshaxan.blr1.cdn.digitaloceanspaces.com/eballan/${url.replace(
         //   /\s/g,
         //   '%20'
